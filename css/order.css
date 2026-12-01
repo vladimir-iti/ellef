@@ -471,3 +471,49 @@
 }
 
 .order__title:focus { outline: none; }
+
+/* Тип ленты — список по группам (01.12) */
+.order__types { display: block; }
+.order__type-pick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 16px;
+  background: #fff;
+}
+.order__type-img { flex: none; width: 64px; height: 64px; object-fit: contain; border-radius: 10px; }
+.order__select-wrap { position: relative; flex: 1; min-width: 0; }
+.order__select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.order__select {
+  width: 100%;
+  padding: 12px 38px 12px 14px;
+  border: 1px solid #d5dbe3;
+  border-radius: 12px;
+  background: #fff;
+  font-family: var(--font-text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--navy);
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.order__select:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+@media (max-width: 479px) {
+  .order__type-pick { padding: 0; background: none; }
+  .order__type-img { display: none; }
+  .order__select { font-size: 15px; }
+}

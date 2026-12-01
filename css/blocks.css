@@ -760,3 +760,91 @@
 @media screen and (max-width: 640px) {
   .sizes__table th, .sizes__table td { padding: 14px 10px; }
 }
+
+/* ==========================================================================
+   Каталог лент (01.12): группы в подменю, карточки по группам, новые страницы
+   ========================================================================== */
+
+/* Подменю «Продукция» — группы */
+.header__sub { width: 320px; max-height: calc(100vh - 110px); overflow-y: auto; }
+.header__sub-group {
+  padding: 12px 10px 4px;
+  font-family: var(--font-text);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+.header__sub-group:first-child { padding-top: 6px; }
+@media screen and (max-width: 960px) {
+  .header__sub, .header__item--sub:hover .header__sub, .header__item--sub:focus-within .header__sub { max-height: none; overflow: visible; }
+  .header__sub-group { padding: 10px 0 0; font-size: 13px; }
+  .header__sub-group:first-child { padding-top: 0; }
+}
+
+/* «Мы производим» — группы и сетка карточек */
+.products__groups { display: grid; gap: 100px; margin-top: 79px; }
+.products__group-title {
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(1, 41, 89, 0.2);
+  font-family: var(--font-head);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  color: #1e1e1e;
+}
+.products__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 60px 30px;
+  margin-top: 40px;
+}
+.products__list .products__photo { box-shadow: 6px 6px 18px 4px rgba(1, 41, 89, 0.18); }
+.products__list .products__photo img { height: auto; }
+.products__list .products__name {
+  margin-top: 20px;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+}
+@media (max-width: 1199px) {
+  .products__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.products__list .products__name a { border-bottom: 0; }
+@media (hover: hover) {
+  .products__list .products__photo:hover { box-shadow: 6px 6px 14px 0 rgba(1, 41, 89, 0.12); }
+  .products__list .products__name a:hover { color: var(--orange); }
+}
+@media (max-width: 959px) {
+  .products__groups { gap: 80px; margin-top: 60px; }
+  .products__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 50px 30px; }
+}
+@media (max-width: 639px) {
+  .products__groups { gap: 60px; margin-top: 40px; }
+  .products__group-title { font-size: 24px; padding-bottom: 12px; }
+  .products__list { gap: 36px 16px; margin-top: 24px; }
+  .products__list .products__photo { border-radius: 16px; box-shadow: 4px 4px 12px 2px rgba(1, 41, 89, 0.15); }
+  .products__list .products__name { margin-top: 12px; font-size: 17px; letter-spacing: 0; }
+  .products__list .products__more { margin-top: 8px; font-size: 13px; gap: 6px; }
+  .products__list .products__more svg { width: 16px; }
+}
+
+/* Обложки новых лент: квадратное фото на белом, рулон по центру кадра */
+.cover--catalog { background-color: #fff; background-size: auto 100% !important; }
+@media screen and (max-aspect-ratio: 1/1) { .cover--catalog { background-size: cover !important; } }
+@media screen and (max-width: 640px) {
+  .cover--product.cover--catalog {
+    --cover-s: min(110vw, calc((100vh - 380px) / 0.78));
+    --cover-s: min(110vw, calc((100svh - 380px) / 0.78));
+    background-color: #fff;
+    background-size: var(--cover-s) auto !important;
+    background-position: calc(50vw - var(--cover-s) * 0.5) calc((100vh - 320px) / 2 - var(--cover-s) * 0.5) !important;
+    background-position: calc(50vw - var(--cover-s) * 0.5) calc((100svh - 320px) / 2 - var(--cover-s) * 0.5) !important;
+  }
+}
+
+
+/* Главная: «Мы производим» в прежней раскладке, рядов несколько */
+.products__grid--many { row-gap: 40px; }
