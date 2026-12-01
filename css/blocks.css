@@ -765,22 +765,85 @@
    Каталог лент (01.12): группы в подменю, карточки по группам, новые страницы
    ========================================================================== */
 
-/* Подменю «Продукция» — группы */
-.header__sub { width: 320px; max-height: calc(100vh - 110px); overflow-y: auto; }
-.header__sub-group {
-  padding: 12px 10px 4px;
+/* Подменю «Продукция»: разделы -> по наведению вложенный список лент */
+@media screen and (min-width: 961px) { .header__sub { width: 230px; } }
+.header__sub-item--group { position: relative; }
+.header__group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
   font-family: var(--font-text);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  color: #ffffff;
+  cursor: pointer;
+  transition: color 0.3s ease-in-out;
 }
-.header__sub-group:first-child { padding-top: 6px; }
+.header__group.is-current { color: #fe6c01; }
+.header__group-arrow { display: flex; flex: none; transition: transform 0.2s ease; }
+.header__group:focus-visible { outline: none; color: #fe6c01; }
+.header__sub2 { margin: 0; padding: 0; list-style: none; }
+
+@media screen and (min-width: 961px) {
+  /* первый уровень: мягкое появление со сдвигом, исчезает после короткой паузы */
+  .header__sub {
+    transform: translateY(6px);
+    transition: opacity 0.15s ease 0.25s, transform 0.15s ease 0.25s, visibility 0s 0.4s;
+  }
+  .header__item--sub:hover .header__sub,
+  .header__item--sub:focus-within .header__sub,
+  .header__item--sub.is-open .header__sub {
+    transform: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s;
+  }
+
+  /* второй уровень: открыт один раздел (класс ставит JS), появляется плавно, уходит сразу */
+  .header__sub2 {
+    position: absolute;
+    top: -6px;
+    left: calc(100% + 11px);
+    z-index: 992;
+    width: 330px;
+    padding: 5px;
+    background-color: #012959;
+    border: 1px solid #ffffff;
+    border-radius: 4px;
+    box-shadow: 0 2px 3px rgba(0, 11, 48, 0.25), 0 4px 18px rgba(255, 255, 255, 0.3);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-8px);
+    transition: none;
+  }
+  /* невидимый мостик между разделом и вложенным списком */
+  .header__sub2::before { content: ''; position: absolute; top: 0; bottom: 0; right: 100%; width: 18px; }
+  .header__sub-item--group.is-open > .header__sub2,
+  .header__sub-item--group:focus-within > .header__sub2 {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+  .header__sub-item--group.is-open > .header__group { color: #fe6c01; }
+  /* подсветка — только у ленты под мышью */
+  .header__sub-item--group:hover .header__sub2 .header__sub-link { color: #ffffff; }
+  .header__sub2 .header__sub-item:hover .header__sub-link,
+  .header__sub-item--group .header__sub2 .header__sub-link[aria-current="page"] { color: #fe6c01; }
+}
+
 @media screen and (max-width: 960px) {
-  .header__sub, .header__item--sub:hover .header__sub, .header__item--sub:focus-within .header__sub { max-height: none; overflow: visible; }
-  .header__sub-group { padding: 10px 0 0; font-size: 13px; }
-  .header__sub-group:first-child { padding-top: 0; }
+  .header__group { display: inline-flex; justify-content: flex-start; width: auto; font-size: 20px; }
+  .header__group-arrow { transform: rotate(90deg); }
+  .header__sub-item--group.is-open > .header__group .header__group-arrow { transform: rotate(-90deg); }
+  .header__sub2 { display: none; margin-top: 12px; padding-left: 15px; }
+  .header__sub-item--group.is-open > .header__sub2 { display: flex; flex-direction: column; gap: 12px; }
+  .header__sub2 .header__sub-link { font-size: 17px; }
 }
 
 /* «Мы производим» — группы и сетка карточек */

@@ -60,6 +60,39 @@
       });
     }
 
+    /* Разделы внутри «Продукции»: открыт всегда один раздел.
+       Десктоп с мышью — по наведению (уход из меню закрывает с паузой),
+       бургер и сенсорные экраны — по нажатию */
+    var groups = header.querySelectorAll('.header__sub-item--group');
+    var closeTimer = 0;
+    function openGroup(item) {
+      groups.forEach(function (other) {
+        var on = other === item;
+        other.classList.toggle('is-open', on);
+        other.querySelector('.header__group').setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+    }
+    var desktopHover = function () { return !MOBILE.matches && HOVER.matches; };
+    groups.forEach(function (item) {
+      var btn = item.querySelector('.header__group');
+      btn.addEventListener('click', function () {
+        if (desktopHover()) return;
+        openGroup(item.classList.contains('is-open') ? null : item);
+      });
+      item.addEventListener('mouseenter', function () {
+        if (!desktopHover()) return;
+        clearTimeout(closeTimer);
+        openGroup(item);
+      });
+    });
+    if (subItem && groups.length) {
+      subItem.addEventListener('mouseenter', function () { clearTimeout(closeTimer); });
+      subItem.addEventListener('mouseleave', function () {
+        if (!desktopHover()) return;
+        closeTimer = setTimeout(function () { openGroup(null); }, 400);
+      });
+    }
+
     /* Плавающая шапка на десктопе: после 700 px выезжает сверху,
        при возврате выше 700 px уезжает обратно */
     var OFFSET = 700;
